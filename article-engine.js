@@ -188,7 +188,6 @@
       titleElementId,
       deckElementId,
       dateElementId,
-      readTimeElementId,
       categoryElementId,
       coverWrapId,
       coverImgId,
@@ -258,13 +257,6 @@
           : (article.date || '');
         dateEl.textContent = formattedDate;
         dateEl.setAttribute('datetime', article.date || '');
-      }
-
-      const readTimeEl = readTimeElementId ? document.getElementById(readTimeElementId) : null;
-      if (readTimeEl) {
-        readTimeEl.textContent = (window.BackyardArchive && window.BackyardArchive.estimateReadTime)
-          ? window.BackyardArchive.estimateReadTime(article)
-          : '5 MIN READ';
       }
 
       // Cover image

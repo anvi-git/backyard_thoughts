@@ -36,12 +36,6 @@
     }
   }
 
-  function estimateReadTime(article) {
-    const words = ((article.title || '') + ' ' + (article.excerpt || '')).split(/\s+/).length;
-    const minutes = Math.max(3, Math.min(8, Math.round(words / 15) + 3));
-    return `${minutes} MIN READ`;
-  }
-
   function dedupeArticles(source) {
     const scoreArticle = (art) => {
       const file = ((art && art.markdownFile) || '').toLowerCase();
@@ -87,7 +81,6 @@
   function renderCard(id, article, viewerUrl, categoryLabel) {
     const href = buildArticleHref(article, viewerUrl);
     const dateFormatted = formatDisplayDate(article.date);
-    const readTime = estimateReadTime(article);
     const cat = categoryLabel || article.category || 'ESSAY';
 
     const mediaMarkup = article.image
@@ -106,8 +99,6 @@
             <span class="ht-card-category">${escapeHtml(cat)}</span>
             <span class="ht-meta-dot" aria-hidden="true">•</span>
             <time datetime="${escapeHtml(article.date || '')}" class="ht-card-date">${dateFormatted}</time>
-            <span class="ht-meta-dot" aria-hidden="true">•</span>
-            <span class="ht-card-readtime">${readTime}</span>
           </div>
           <h3 class="ht-card-title">
             <a href="${href}">${escapeHtml(article.title)}</a>
@@ -169,7 +160,6 @@
           const featHref = buildArticleHref(feat, viewerUrl);
           const featCat = detectCategory ? detectCategory(feat) : (feat.category || 'FEATURED');
           const featDate = formatDisplayDate(feat.date);
-          const featRead = estimateReadTime(feat);
 
           featuredContainer.innerHTML = `
             <article class="ht-featured-article" aria-label="Latest dispatch">
@@ -186,8 +176,6 @@
                   <span class="ht-featured-badge">Featured · ${escapeHtml(featCat)}</span>
                   <div class="ht-card-meta">
                     <time datetime="${escapeHtml(feat.date || '')}">${featDate}</time>
-                    <span class="ht-meta-dot" aria-hidden="true">•</span>
-                    <span>${featRead}</span>
                   </div>
                   <h2 class="ht-featured-title">
                     <a href="${featHref}">${escapeHtml(feat.title)}</a>
@@ -246,7 +234,6 @@
     getArticleSlug,
     buildArticleHref,
     formatDisplayDate,
-    estimateReadTime,
     renderCard,
     initArchive
   };
